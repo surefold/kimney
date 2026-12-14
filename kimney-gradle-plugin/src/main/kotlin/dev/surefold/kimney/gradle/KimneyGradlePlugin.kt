@@ -57,12 +57,13 @@ internal fun checkKotlin(tested: List<String>, found: String): KotlinCheck {
     val oldest = checkNotNull(release(tested.first())) { "the tested Kotlins are releases" }
     val newest = checkNotNull(release(tested.last())) { "the tested Kotlins are releases" }
     val version = release(found)
-    val range = "Kotlin ${tested.first()} to ${tested.last()}"
+    val range = if (tested.size == 1) "Kotlin ${tested.single()}" else "Kotlin ${tested.first()} to ${tested.last()}"
+    val useIt = if (tested.size == 1) "Use it" else "Use one of those"
     return when {
         version == null || version.minor != newest.minor || version.major != newest.major || version < oldest ->
             KotlinCheck.Unsupported(
                 "kimney ${BuildConfig.KIMNEY_VERSION} supports $range; this build uses $found. " +
-                    "Use one of those, or a kimney release built for ${version?.let {
+                    "$useIt, or a kimney release built for ${version?.let {
                         "${it.major}.${it.minor}"
                     } ?: found}.",
             )

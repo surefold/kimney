@@ -4,7 +4,7 @@ import org.jetbrains.kotlin.test.FirParser
 import org.jetbrains.kotlin.test.builders.NonGroupingStageTestConfigurationBuilder
 import org.jetbrains.kotlin.test.runners.codegen.AbstractJvmBlackBoxCodegenTestBase
 
-// The compiler test framework's names from Kotlin 2.4.20 on. src/testFixturesPhase has them up to 2.4.10.
+// The compiler test framework's names, kept here so a rename in a new Kotlin is one file to change.
 
 typealias KimneyConfigurationBuilder = NonGroupingStageTestConfigurationBuilder
 
