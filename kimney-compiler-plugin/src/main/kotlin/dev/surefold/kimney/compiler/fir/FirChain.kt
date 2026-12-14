@@ -23,6 +23,7 @@ import org.jetbrains.kotlin.fir.expressions.FirQualifiedAccessExpression
 import org.jetbrains.kotlin.fir.expressions.FirResolvedQualifier
 import org.jetbrains.kotlin.fir.expressions.resolvedArgumentMapping
 import org.jetbrains.kotlin.fir.references.symbol
+import org.jetbrains.kotlin.fir.resolve.defaultType
 import org.jetbrains.kotlin.fir.symbols.impl.FirEnumEntrySymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirNamedFunctionSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirPropertySymbol
@@ -156,9 +157,10 @@ private fun sealedLink(call: FirFunctionCall, index: Int): Link? {
 
             else -> Link.Casing(SealedOverride.Renamed(source, target, index), call)
         }
-    } else if (to is FirResolvedQualifier) {
+    } else if (to is FirResolvedQualifier && to.accessedObjectSymbol != null) {
         // Whether it is an object is the engine's to answer: a fallback that is not one fits no case, and is unused.
-        Link.Casing(SealedOverride.Fallback(to.resolvedType, index), call)
+        // The object a qualifier names, not the qualifier's own type, which 2.5 warns hangs on a companion object.
+        Link.Casing(SealedOverride.Fallback(checkNotNull(to.accessedObjectSymbol).defaultType(), index), call)
     } else {
         Link.Unreadable(NotAnEntry(method, to.resolvedType, NotAnEntry.Kind.OBJECT))
     }

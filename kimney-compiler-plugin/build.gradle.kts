@@ -131,4 +131,3 @@ if (kotlinUnderTest != libs.versions.kotlin.get()) {
         }
     }
 }
-

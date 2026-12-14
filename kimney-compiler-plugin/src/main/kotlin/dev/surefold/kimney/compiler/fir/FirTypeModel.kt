@@ -121,8 +121,8 @@ class FirTypeModel(private val session: FirSession, private val lookups: Lookups
             ?: return null
         val solved = case.typeParameterSymbols.map { parameter ->
             val at = supertype.typeArguments.indexOfFirst {
-                ((it as? ConeKotlinTypeProjection)?.type as? ConeTypeParameterType)?.lookupTag?.typeParameterSymbol ==
-                    parameter
+                ((it as? ConeKotlinTypeProjection)?.type as? ConeTypeParameterType)?.lookupTag ==
+                    parameter.toLookupTag()
             }
             arguments.getOrNull(at) ?: return null
         }
