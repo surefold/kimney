@@ -89,36 +89,6 @@ gradlePlugin {
             // Held by ic-test's ConfigurationCacheTest, on every tested Kotlin (spec 0023).
             compatibility { features { configurationCache = true } }
         }
-        // The ID kimney had before 0.5.0, published once more at 0.5.0 so a build that still applies it gets this
-        // plugin and the description of where it went (spec 0025). Remove after 0.5.0: the marker stays on Central.
-        create("kimneyOldId") {
-            id = "io.github.matthewjones372.kimney"
-            implementationClass = "dev.surefold.kimney.gradle.KimneyGradlePlugin"
-            displayName = "kimney (moved to dev.surefold.kimney)"
-            description = "kimney is now dev.surefold.kimney, with group dev.surefold and packages " +
-                "dev.surefold.kimney. This ID applies the same plugin at 0.5.0 and is not published again."
-            tags = listOf("kotlin", "compiler-plugin", "mapping", "dto", "transformation")
-            compatibility { features { configurationCache = true } }
-        }
-    }
-}
-
-// A POM-only publication at the plugin's old coordinates, relocating to dev.surefold (spec 0025), as the root build
-// declares for the other artifacts.
-publishing {
-    publications.register<MavenPublication>("relocation") {
-        groupId = "io.github.matthewjones372"
-        artifactId = "kimney-gradle-plugin"
-        version = project.version.toString()
-        pom {
-            packaging = "pom"
-            distributionManagement {
-                relocation {
-                    groupId.set("dev.surefold")
-                    message.set("kimney moved to dev.surefold in 0.5.0; packages and the plugin ID moved with it.")
-                }
-            }
-        }
     }
 }
 
@@ -128,7 +98,7 @@ val functionalRepo = layout.buildDirectory.dir("functional-repo")
 publishing { repositories { maven { name = "functional"; url = uri(functionalRepo) } } }
 
 // Snapshots go to GitHub Packages (surefold spec 0281), as the root build's artifacts do: dev.surefold only, so the
-// relocation POM and the old ID's marker stay Central's.
+// plugin's marker stays Central's.
 publishing {
     repositories {
         maven("https://maven.pkg.github.com/surefold/kimney") {
@@ -141,17 +111,6 @@ tasks.withType<PublishToMavenRepository>().configureEach {
     onlyIf("only dev.surefold goes to GitHub Packages") { task ->
         val publish = task as PublishToMavenRepository
         publish.repository.name != "githubPackages" || publish.publication.groupId == "dev.surefold"
-    }
-}
-
-// One namespace per Central deployment, as the root build does: `dev.surefold` (the plugin and its marker) by default,
-// then the relocation POM and the old ID's marker with `-PcentralNamespace=io.github.matthewjones372`.
-val centralNamespace = providers.gradleProperty("centralNamespace").getOrElse("dev.surefold")
-tasks.withType<PublishToMavenRepository>().configureEach {
-    onlyIf("only $centralNamespace goes to Central in this run") { task ->
-        val publish = task as PublishToMavenRepository
-        val group = publish.publication.groupId
-        publish.repository.name != "mavenCentral" || group == centralNamespace || group.startsWith("$centralNamespace.")
     }
 }
 

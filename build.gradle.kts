@@ -183,34 +183,9 @@ subprojects {
         extensions.configure<PublishingExtension> {
             repositories { maven { name = "icTest"; url = uri(rootProject.layout.buildDirectory.dir("ic-repo")) } }
             repositories { githubPackages() }
-            relocatedFromOldGroup(this@subprojects.name, version.toString())
         }
-        onlyDevSurefoldToGithubPackages()
-        onlyOneNamespaceToCentral()
         // A release version is signed for Central, but `build` also publishes it to icTest, which needs no key.
         tasks.withType<Sign>().configureEach { isRequired = releasing }
-    }
-}
-
-/**
- * A POM-only publication at the coordinates kimney had before 0.5.0, relocating to the same artifact under
- * `dev.surefold` (spec 0025). Maven and Gradle follow it, so a build still on `io.github.matthewjones372` resolves
- * the new artifact. The Gradle plugin's build declares the same for its own artifact.
- */
-fun PublishingExtension.relocatedFromOldGroup(artifact: String, version: String) {
-    publications.register<MavenPublication>("relocation") {
-        groupId = "io.github.matthewjones372"
-        artifactId = artifact
-        this.version = version
-        pom {
-            packaging = "pom"
-            distributionManagement {
-                relocation {
-                    groupId.set("dev.surefold")
-                    message.set("kimney moved to dev.surefold in 0.5.0; packages and the plugin ID moved with it.")
-                }
-            }
-        }
     }
 }
 
@@ -218,30 +193,6 @@ fun PublishingExtension.relocatedFromOldGroup(artifact: String, version: String)
 fun RepositoryHandler.githubPackages() = maven("https://maven.pkg.github.com/surefold/kimney") {
     name = "githubPackages"
     credentials(PasswordCredentials::class)
-}
-
-/** The relocation POMs and anything else outside `dev.surefold` are for Central only, never a snapshot. */
-fun Project.onlyDevSurefoldToGithubPackages() = tasks.withType<PublishToMavenRepository>().configureEach {
-    onlyIf("only dev.surefold goes to GitHub Packages") { task ->
-        val publish = task as PublishToMavenRepository
-        publish.repository.name != "githubPackages" || publish.publication.groupId == "dev.surefold"
-    }
-}
-
-/**
- * The Central Portal refuses a deployment with files for two namespaces, and a Gradle run uploads one deployment, so
- * a release publishes to Central once per namespace: `dev.surefold` by default, then the relocation POMs with
- * `-PcentralNamespace=io.github.matthewjones372`. The Gradle plugin's build filters its own publications the same way.
- */
-fun Project.onlyOneNamespaceToCentral() {
-    val namespace = providers.gradleProperty("centralNamespace").getOrElse("dev.surefold")
-    tasks.withType<PublishToMavenRepository>().configureEach {
-        onlyIf("only $namespace goes to Central in this run") { task ->
-            val publish = task as PublishToMavenRepository
-            val group = publish.publication.groupId
-            publish.repository.name != "mavenCentral" || group == namespace || group.startsWith("$namespace.")
-        }
-    }
 }
 
 /** The POM every kimney artifact shares; the Gradle plugin's build writes the same one. */
