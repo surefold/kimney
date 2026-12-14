@@ -20,6 +20,8 @@ import org.jetbrains.kotlin.ir.expressions.IrFunctionExpression
 import org.jetbrains.kotlin.ir.expressions.IrGetEnumValue
 import org.jetbrains.kotlin.ir.expressions.IrGetObjectValue
 import org.jetbrains.kotlin.ir.expressions.IrPropertyReference
+import org.jetbrains.kotlin.ir.expressions.IrRichPropertyReference
+import org.jetbrains.kotlin.ir.symbols.IrPropertySymbol
 import org.jetbrains.kotlin.ir.types.IrType
 import org.jetbrains.kotlin.ir.util.callableId
 import org.jetbrains.kotlin.ir.util.isLocal
@@ -155,5 +157,9 @@ private fun sealedLink(call: IrCall, args: Map<String, IrExpression?>, index: In
 
 private val IrGetEnumValue.entry: String get() = symbol.owner.name.asString()
 
-private fun field(reference: IrExpression?): String? =
-    (reference as? IrPropertyReference)?.symbol?.owner?.name?.asString()
+/** 2.5 builds `A::b` as a rich reference where 2.4 built a plain one; both name the same property. */
+private fun field(reference: IrExpression?): String? = when (reference) {
+    is IrPropertyReference -> reference.symbol.owner.name.asString()
+    is IrRichPropertyReference -> (reference.reflectionTargetSymbol as? IrPropertySymbol)?.owner?.name?.asString()
+    else -> null
+}

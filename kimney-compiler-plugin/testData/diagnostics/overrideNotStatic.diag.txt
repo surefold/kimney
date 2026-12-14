@@ -1,20 +1,20 @@
-/overrideNotStatic.kt:(273,296): error: Cannot transform User → UserDto:
+/overrideNotStatic.kt:10:19: error: Cannot transform User → UserDto:
     Into<User, UserDto> — the overrides must be one chain from into() to .transform(), written as a single expression with property references like UserDto::name and a lambda for withFieldComputed.
 
-/overrideNotStatic.kt:(308,369): error: Cannot transform User → UserDto:
+/overrideNotStatic.kt:11:12: error: Cannot transform User → UserDto:
     Into<User, UserDto> — the overrides must be one chain from into() to .transform(), written as a single expression with property references like UserDto::name and a lambda for withFieldComputed.
 
-/overrideNotStatic.kt:(423,440): error: Cannot transform User → UserDto:
+/overrideNotStatic.kt:14:51: error: Cannot transform User → UserDto:
     Into<User, UserDto> — the overrides must be one chain from into() to .transform(), written as a single expression with property references like UserDto::name and a lambda for withFieldComputed.
 
-/overrideNotStatic.kt:(520,587): error: Cannot transform User → UserDto:
+/overrideNotStatic.kt:17:5: error: Cannot transform User → UserDto:
     Into<User, UserDto> — the overrides must be one chain from into() to .transform(), written as a single expression with property references like UserDto::name and a lambda for withFieldComputed.
 
-/overrideNotStatic.kt:(658,736): error: Cannot transform User → UserDto:
+/overrideNotStatic.kt:20:5: error: Cannot transform User → UserDto:
     Into<User, UserDto> — the overrides must be one chain from into() to .transform(), written as a single expression with property references like UserDto::name and a lambda for withFieldComputed.
 
-/overrideNotStatic.kt:(834,921): error: Cannot transform User → UserDto:
+/overrideNotStatic.kt:25:5: error: Cannot transform User → UserDto:
     Into<User, UserDto> — the overrides must be one chain from into() to .transform(), written as a single expression with property references like UserDto::name and a lambda for withFieldComputed.
 
-/overrideNotStatic.kt:(834,899): error: Cannot transform User → UserDto:
+/overrideNotStatic.kt:25:5: error: Cannot transform User → UserDto:
     Into<User, UserDto> — the overrides must be one chain from into() to .transform(), written as a single expression with property references like UserDto::name and a lambda for withFieldComputed.

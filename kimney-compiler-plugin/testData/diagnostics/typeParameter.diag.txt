@@ -1,0 +1,2 @@
+/typeParameter.kt:6:35: error: Cannot transform User → X:
+    X — no rule transforms User into X.

@@ -140,6 +140,11 @@ subprojects {
     }
 
     apply(plugin = "org.jetbrains.kotlinx.kover")
+    // Kotlin 2.5's lexer reads its token classes' static fields by reflection, and Kover's probe array among them
+    // breaks the compiler that the plugin's tests run in-process.
+    extensions.configure<kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension> {
+        currentProject { instrumentation { excludedClasses.add("org.jetbrains.kotlin.*") } }
+    }
 
     apply(plugin = "dev.detekt")
     extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {

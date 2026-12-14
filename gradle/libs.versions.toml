@@ -2,7 +2,7 @@
 # The compiler plugin API is not stable, so this is the one Kotlin kimney is
 # built for. Every artifact below with `version.ref = "kotlin"` moves with it,
 # and bumping it is a spec of its own (AGENTS.md, "Kotlin version").
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 junit = "6.1.3"
 kotest = "6.2.7"
 ktlint = "1.8.0"

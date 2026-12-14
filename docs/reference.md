@@ -8,13 +8,13 @@ rule below.
 
 ```kotlin
 plugins {
-    kotlin("jvm") version "2.4.10"
+    kotlin("jvm") version "2.5.0"
     id("dev.surefold.kimney")
 }
 ```
 
 The plugin adds `kimney-runtime` to every JVM compilation and loads the
-compiler plugin into it. It supports Kotlin 2.4: a patch newer than the
+compiler plugin into it. It supports Kotlin 2.5: a patch newer than the
 newest tested is applied with a warning, and another minor fails at
 configuration, naming the range ([Kotlin versions](../README.md#kotlin-versions)).
 

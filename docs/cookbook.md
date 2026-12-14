@@ -19,12 +19,12 @@ The one piece of setup, for every recipe:
 ```kotlin
 // build.gradle.kts
 plugins {
-    kotlin("jvm") version "2.4.10"
+    kotlin("jvm") version "2.5.0"
     id("dev.surefold.kimney")
 }
 ```
 
-kimney supports Kotlin 2.4. On another minor the build stops at configuration
+kimney supports Kotlin 2.5. On another minor the build stops at configuration
 and names the range ([Kotlin versions](../README.md#kotlin-versions)).
 
 - [A first transformation](#a-first-transformation)

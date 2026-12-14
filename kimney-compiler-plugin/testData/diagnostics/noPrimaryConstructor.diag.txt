@@ -1,5 +1,5 @@
-/noPrimaryConstructor.kt:(289,319): error: Cannot transform Source → Hidden:
+/noPrimaryConstructor.kt:16:38: error: Cannot transform Source → Hidden:
     Hidden — Hidden has no public primary constructor: it is private.
 
-/noPrimaryConstructor.kt:(368,405): error: Cannot transform Source → SecondaryOnly:
+/noPrimaryConstructor.kt:18:48: error: Cannot transform Source → SecondaryOnly:
     SecondaryOnly — SecondaryOnly has no public primary constructor: it has only secondary constructors.

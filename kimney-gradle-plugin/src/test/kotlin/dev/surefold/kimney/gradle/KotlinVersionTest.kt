@@ -9,7 +9,7 @@ import org.junit.jupiter.api.io.TempDir
 import java.io.File
 
 class KotlinVersionTest {
-    private val tested = listOf("2.4.0", "2.4.10", "2.4.20", "2.4.21")
+    private val tested = listOf("2.5.0")
 
     @Test
     fun `every tested Kotlin is supported`() {
@@ -18,34 +18,42 @@ class KotlinVersionTest {
 
     @Test
     fun `a prerelease of a tested patch is supported`() {
-        checkKotlin(tested, found = "2.4.20-RC3") shouldBe KotlinCheck.Supported
+        checkKotlin(tested, found = "2.5.0-RC2") shouldBe KotlinCheck.Supported
     }
 
     @Test
     fun `a newer patch of the tested minor is applied, with a warning`() {
-        checkKotlin(tested, found = "2.4.30") shouldBe KotlinCheck.Untested(
-            "kimney ${BuildConfig.KIMNEY_VERSION} is tested on Kotlin 2.4.0 to 2.4.21; this build uses 2.4.30, " +
+        checkKotlin(tested, found = "2.5.10") shouldBe KotlinCheck.Untested(
+            "kimney ${BuildConfig.KIMNEY_VERSION} is tested on Kotlin 2.5.0; this build uses 2.5.10, " +
                 "which it has not been tested on.",
         )
     }
 
     @Test
     fun `another minor is refused, naming the range and the way out`() {
-        checkKotlin(tested, found = "2.5.0") shouldBe KotlinCheck.Unsupported(
-            "kimney ${BuildConfig.KIMNEY_VERSION} supports Kotlin 2.4.0 to 2.4.21; this build uses 2.5.0. " +
-                "Use one of those, or a kimney release built for 2.5.",
+        checkKotlin(tested, found = "2.6.0") shouldBe KotlinCheck.Unsupported(
+            "kimney ${BuildConfig.KIMNEY_VERSION} supports Kotlin 2.5.0; this build uses 2.6.0. " +
+                "Use it, or a kimney release built for 2.6.",
         )
-        checkKotlin(tested, found = "2.3.21") shouldBe KotlinCheck.Unsupported(
-            "kimney ${BuildConfig.KIMNEY_VERSION} supports Kotlin 2.4.0 to 2.4.21; this build uses 2.3.21. " +
-                "Use one of those, or a kimney release built for 2.3.",
+        checkKotlin(tested, found = "2.4.21") shouldBe KotlinCheck.Unsupported(
+            "kimney ${BuildConfig.KIMNEY_VERSION} supports Kotlin 2.5.0; this build uses 2.4.21. " +
+                "Use it, or a kimney release built for 2.4.",
+        )
+    }
+
+    @Test
+    fun `a range of tested Kotlins is named by its ends`() {
+        checkKotlin(listOf("2.5.0", "2.5.10"), found = "2.6.0") shouldBe KotlinCheck.Unsupported(
+            "kimney ${BuildConfig.KIMNEY_VERSION} supports Kotlin 2.5.0 to 2.5.10; this build uses 2.6.0. " +
+                "Use one of those, or a kimney release built for 2.6.",
         )
     }
 
     @Test
     fun `a version that is not three numbers is refused as itself`() {
-        checkKotlin(tested, found = "2.4") shouldBe KotlinCheck.Unsupported(
-            "kimney ${BuildConfig.KIMNEY_VERSION} supports Kotlin 2.4.0 to 2.4.21; this build uses 2.4. " +
-                "Use one of those, or a kimney release built for 2.4.",
+        checkKotlin(tested, found = "2.5") shouldBe KotlinCheck.Unsupported(
+            "kimney ${BuildConfig.KIMNEY_VERSION} supports Kotlin 2.5.0; this build uses 2.5. " +
+                "Use it, or a kimney release built for 2.5.",
         )
     }
 
@@ -56,14 +64,14 @@ class KotlinVersionTest {
 
     @Test
     fun `a build on another minor fails at configuration with that message`(@TempDir dir: File) {
-        val result = build(dir, kotlin = "2.3.21").buildAndFail()
+        val result = build(dir, kotlin = "2.4.21").buildAndFail()
 
-        result.output shouldContain "supports Kotlin 2.4.0 to 2.4.21; this build uses 2.3.21."
+        result.output shouldContain "supports Kotlin 2.5.0; this build uses 2.4.21."
     }
 
     @Test
     fun `a build on the oldest tested Kotlin applies it without a word`(@TempDir dir: File) {
-        val result = build(dir, kotlin = "2.4.0").build()
+        val result = build(dir, kotlin = "2.5.0").build()
 
         result.output shouldNotContain "kimney"
     }

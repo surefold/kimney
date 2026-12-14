@@ -1,3 +1,0 @@
-/noRule.kt:(71,94): error: kimney's checker accepted a call its lowering cannot build. This is a bug in kimney.
-Cannot transform Int → String:
-    String — no rule transforms Int into String.
