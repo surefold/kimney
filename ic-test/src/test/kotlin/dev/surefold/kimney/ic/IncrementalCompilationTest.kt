@@ -174,8 +174,10 @@ internal class Petshop(private val dir: File) {
         )
     }
 
+    // On a busy machine, file watching can miss an edit made right after a build, which then passes as up to date.
     fun build(vararg flags: String): GradleRunner =
-        GradleRunner.create().withProjectDir(dir).withArguments(":api:classes", "--stacktrace", *flags)
+        GradleRunner.create().withProjectDir(dir)
+            .withArguments(":api:classes", "--stacktrace", "--no-watch-fs", *flags)
 
     fun edit(path: String, from: String, to: String) {
         val file = dir.resolve(path)
