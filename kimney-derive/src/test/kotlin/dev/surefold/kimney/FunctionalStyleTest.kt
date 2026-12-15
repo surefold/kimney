@@ -16,7 +16,7 @@ import java.io.File
  */
 class FunctionalStyleTest {
 
-    private val builders = mapOf<String, String>()
+    private val builders = emptyMap<String, String>()
 
     private val accumulators = Regex(
         """\b(mutableListOf|mutableMapOf|mutableSetOf""" +
