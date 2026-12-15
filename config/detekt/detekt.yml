@@ -79,13 +79,18 @@ style:
   VarCouldBeVal:
     active: true
     ignoreLateinitVar: false
+  CollapsibleIfStatements:
+    active: true
+
+# detekt 2.0.0-alpha.8 moved these from `style` into `standard-library`. They
+# belong with the functional rules above: say what you mean with the standard
+# library rather than spelling it out.
+standard-library:
   UnnecessaryLet:
     active: true
   UnnecessaryApply:
     active: true
   UnnecessaryFilter:
-    active: true
-  CollapsibleIfStatements:
     active: true
   UseIfEmptyOrIfBlank:
     active: true

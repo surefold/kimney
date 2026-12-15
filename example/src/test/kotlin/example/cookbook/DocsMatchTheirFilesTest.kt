@@ -18,7 +18,7 @@ class DocsMatchTheirFilesTest {
         System.getProperty("kimney.repoRoot").shouldNotBeNull(),
     )
 
-    private val quoted = Regex("```kotlin\n// file: (\\S+)\n(.*?)\n```", RegexOption.DOT_MATCHES_ALL)
+    private val quoted = Regex("""```kotlin\n// file: (\S+)\n(.*?)\n```""", RegexOption.DOT_MATCHES_ALL)
 
     private fun blocks(page: String): List<Pair<String, String>> =
         quoted.findAll(root.resolve(page).readText()).map { it.groupValues[1] to it.groupValues[2] }.toList()
